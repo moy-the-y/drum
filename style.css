@@ -1,5 +1,15 @@
 :root {
   --main-background-color: rgb(26, 24, 23);
+  --font-color: rgb(255, 247, 0);
+  --font-color-alt: rgb(255, 68, 0);
+}
+
+*,
+*::before,
+*::after {
+  font-family: "Rock Salt", cursive;
+  font-weight: 400;
+  font-style: normal;
 }
 
 body {
@@ -14,9 +24,10 @@ body {
   justify-content: center;
   gap: 10vh;
 }
+
 @keyframes ani {
   0% {
-    background-color: gold;
+    background-color: var(--font-color);
     transform: rotate(0deg);
   }
   33% {
@@ -66,25 +77,29 @@ body {
 }
 
 .slider {
-  width: 6%;
-  accent-color: rgb(102, 51, 153);
+  width: 12%;
+  height: 6%;
+  accent-color: var(--font-color-alt);
   cursor: pointer;
+  outline: none;
 }
 
 .tip {
-  opacity: 0;
+  opacity: 1;
   transition: opacity 0.5s ease-in-out;
-  color: gold;
+  color: var(--font-color);
   position: absolute;
-  font-style: italic;
-  font-size: 2.4vh;
+  font-size: 2vh;
   top: -15%;
-  left: 0%;
+  left: -8%;
   text-shadow:
     -1px -1px 0 #58431f,
     1px -1px 0 #58431f,
     -1px 1px 0 #58431f,
     1px 1px 0 #58431f;
+
+  display: inline-block;
+  width: max-content;
 }
 
 .hover-wrapper {
@@ -93,7 +108,7 @@ body {
 
 /* and logical selector, use pseudo class as a trigger/condition */
 #hover-wrapper:hover .tip {
-  opacity: 1 !important;
+  opacity: 0 !important;
 }
 
 .ticker-container {
@@ -117,7 +132,7 @@ body {
 .ticker__text {
   display: inline-block;
 
-  color: gold;
+  color: var(--font-color);
   position: absolute;
   z-index: -1;
   /* slightly smaller to prevent it goes out of the box */
