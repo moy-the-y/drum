@@ -1,0 +1,143 @@
+:root {
+  --main-background-color: rgb(26, 24, 23);
+}
+
+body {
+  background-color: var(--main-background-color);
+
+  height: 100vh;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10vh;
+}
+@keyframes ani {
+  0% {
+    background-color: gold;
+    transform: rotate(0deg);
+  }
+  33% {
+    background-color: silver;
+  }
+  66% {
+    background-color: rgb(0, 47, 255);
+  }
+  100% {
+    background-color: gold;
+    transform: rotate(360deg);
+  }
+}
+
+.art-container {
+  height: 50vh;
+  width: 50vh;
+  background-color: black;
+  animation: ani 8s linear infinite;
+  border-radius: 100%;
+}
+
+.art:active {
+  cursor: grabbing;
+}
+.art {
+  cursor: grab;
+  user-select: none;
+
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+  border-radius: 100%;
+
+  overflow-wrap: normal;
+  color: rgb(17, 17, 17);
+  line-height: 1;
+  font-size: 1.2cqh;
+  font-family:
+    "MS PGothic", "ＭＳ Ｐゴシック", "Trebuchet MS", Verdana, Futura, Arial,
+    Helvetica, sans-serif;
+  white-space: pre;
+  padding: 0px;
+  overflow: hidden;
+  margin: 0px;
+}
+
+.slider {
+  width: 6%;
+  accent-color: rgb(102, 51, 153);
+  cursor: pointer;
+}
+
+.tip {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  color: gold;
+  position: absolute;
+  font-style: italic;
+  font-size: 2.4vh;
+  top: -15%;
+  left: 0%;
+  text-shadow:
+    -1px -1px 0 #58431f,
+    1px -1px 0 #58431f,
+    -1px 1px 0 #58431f,
+    1px 1px 0 #58431f;
+}
+
+.hover-wrapper {
+  position: relative;
+}
+
+/* and logical selector, use pseudo class as a trigger/condition */
+#hover-wrapper:hover .tip {
+  opacity: 1 !important;
+}
+
+.ticker-container {
+  --height: 2.5vh;
+  --cover-width: 15vw;
+}
+
+.ticker-container {
+  display: flex;
+  width: 100vw;
+  height: var(--height);
+  align-items: center;
+  justify-content: space-between;
+
+  position: relative;
+
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.ticker__text {
+  display: inline-block;
+
+  color: gold;
+  position: absolute;
+  z-index: -1;
+  /* slightly smaller to prevent it goes out of the box */
+  font-size: calc(var(--height) - 0.7vh);
+
+  /* hiding it at default(static style), 
+  it will be overwrite by dynamic inline style 
+  that set in the js */
+  left: 55%;
+
+  white-space: nowrap;
+}
+
+.ticker__show-area {
+  flex-grow: 1;
+  height: var(--height);
+}
+
+.ticker__cover {
+  width: var(--cover-width);
+  height: var(--height);
+  background-color: var(--main-background-color);
+}
