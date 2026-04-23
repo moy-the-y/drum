@@ -47,7 +47,7 @@ function initKeyMap() {
 async function initSoundMapList(drumkitDirectoryName, fileExtensionStr) {
     const soundMapList = [];
 
-    const setList = [["drum/rock", ".mp3"], ["drum/punk", ".wav"]];
+    const setList = [["res/audio/rock", ".mp3"], ["res/audio/punk", ".wav"]];
     for (const setInfo of setList) {
         const map = new Map();
 
